@@ -12,7 +12,7 @@
 }:
 let
   pname = "chatto";
-  version = "0.6.0";
+  version = "0.6.1";
   patchLinkDirectory = ''
     substituteInPlace packages/chatto-client/package.json \
       --replace-fail '"linkDirectory": false' '"linkDirectory": true'
@@ -22,7 +22,7 @@ let
     owner = "chattocorp";
     repo = "chatto";
     tag = "v${version}";
-    hash = "sha256-2k7OXZqJk1Jdfygdjc1sRnFVyu42a8lzaTOoddyHVbo=";
+    hash = "sha256-eIvT0wU2TrQJcgHJuIim419TXjmLGPJTU80wiPXsBTQ=";
   };
 
   web = stdenvNoCC.mkDerivation (webFinalAttrs: {
