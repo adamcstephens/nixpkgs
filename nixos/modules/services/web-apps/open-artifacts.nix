@@ -39,6 +39,7 @@ in
     systemd.services.open-artifacts = {
       description = "Open Artifacts daemon";
       wantedBy = [ "multi-user.target" ];
+      confinement.enable = true;
 
       environment = {
         OPEN_ARTIFACTS_IDLE_MS = "0";
