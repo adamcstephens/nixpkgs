@@ -1821,6 +1821,7 @@
   ./services/web-apps/olivetin.nix
   ./services/web-apps/oncall.nix
   ./services/web-apps/onlyoffice.nix
+  ./services/web-apps/open-artifacts.nix
   ./services/web-apps/open-web-calendar.nix
   ./services/web-apps/opencloud.nix
   ./services/web-apps/openvscode-server.nix

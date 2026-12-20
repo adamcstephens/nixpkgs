@@ -1379,6 +1379,7 @@ in
   omnom = runTest ./omnom;
   oncall = runTest ./web-apps/oncall.nix;
   onlyoffice = runTest ./onlyoffice.nix;
+  open-artifacts = runTest ./open-artifacts.nix;
   open-web-calendar = runTest ./web-apps/open-web-calendar.nix;
   open-webui = runTest ./open-webui.nix;
   openafs = runTest ./openafs.nix;
