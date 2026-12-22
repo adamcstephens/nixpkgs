@@ -1,0 +1,14 @@
+{
+  "hermes": {
+    "hash": "sha512-Hn7rdXbmOi63i5u02j2dFTyBN73573tsxigu2zS1qo0jCgezc/LwAZruU3p94UQ4/GU2OIyvro3zCSvT+qzr2w==",
+    "url": "https://github.com/getpaseo/react-native-gpui/releases/download/paseo-33/react-native-gpui-hermes-0.87.0-alpha.1.tgz"
+  },
+  "hermesSource": {
+    "hash": "sha256-nr2UQs4rU6KVq62hoqROnzyi8h1USBvRjjgQquLtlAQ=",
+    "rev": "10a40b5f1de81d007cba6afe567c4ba7a0b45f5d"
+  },
+  "v8": {
+    "hash": "sha512-0z9leWQeWNGjmIor46yzecrgIq5nfIqPZekqMvQBjCQJ4Sm03Bj7AIfZvNrBHFF1i4v8Q/GVB4xD/IaTjdT69Q==",
+    "url": "https://github.com/getpaseo/react-native-gpui/releases/download/paseo-33/react-native-gpui-v8-0.87.0-alpha.0.tgz"
+  }
+}
