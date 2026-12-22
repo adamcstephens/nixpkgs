@@ -10,6 +10,7 @@
 {
   stdenv,
   lib,
+  callPackage,
   formats,
   nixosTests,
   rustPlatform,
@@ -106,6 +107,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     udev
   ];
 
+  # The FreeRADIUS integration is built separately as radius.
+  cargoBuildFlags = [
+    "--workspace"
+    "--exclude"
+    "kanidm_radiusd"
+    "--exclude"
+    "rlm_kanidm"
+  ];
+
   # The UI needs to be in place before the tests are run.
   postBuild = ''
     mkdir -p $out/ui
@@ -169,6 +179,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
       ${upgradeNote}
     '';
+
+    radius = callPackage ./radius.nix {
+      inherit (finalAttrs)
+        version
+        src
+        cargoDeps
+        patches
+        postPatch
+        env
+        meta
+        ;
+    };
   };
 
   # can take over 4 hours on 2 cores and needs 16GB+ RAM
