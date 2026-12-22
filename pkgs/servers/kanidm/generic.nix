@@ -158,6 +158,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
       kanidm-provisioning = nixosTests.kanidm-provisioning.extend {
         modules = [ { _module.args.kanidmPackage = finalAttrs.finalPackage.withSecretProvisioning; } ];
       };
+      kanidm-radius = nixosTests.kanidm-radius.extend {
+        modules = [ { _module.args.kanidmPackage = finalAttrs.finalPackage; } ];
+      };
     };
 
     updateScript = lib.optionals (!enableSecretProvisioning) (nix-update-script {

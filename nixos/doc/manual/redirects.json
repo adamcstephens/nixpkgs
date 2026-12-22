@@ -1142,6 +1142,21 @@
   "module-services-lemmy-missing": [
     "index.html#module-services-lemmy-missing"
   ],
+  "module-services-kanidm-radius": [
+    "index.html#module-services-kanidm-radius"
+  ],
+  "module-services-kanidm-radius-preparing": [
+    "index.html#module-services-kanidm-radius-preparing"
+  ],
+  "module-services-kanidm-radius-configuration": [
+    "index.html#module-services-kanidm-radius-configuration"
+  ],
+  "module-services-kanidm-radius-certificate-renewal": [
+    "index.html#module-services-kanidm-radius-certificate-renewal"
+  ],
+  "module-services-kanidm-radius-certificate-login": [
+    "index.html#module-services-kanidm-radius-certificate-login"
+  ],
   "module-services-keycloak": [
     "index.html#module-services-keycloak"
   ],
