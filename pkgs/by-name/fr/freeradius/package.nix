@@ -78,6 +78,10 @@ stdenv.mkDerivation rec {
   postPatch = ''
     substituteInPlace src/main/checkrad.in \
       --replace "/usr/bin/finger" "${bsd-finger}/bin/finger"
+
+    # radiusd.h includes dlist.h, but upstream does not install it
+    substituteInPlace src/include/all.mk \
+      --replace-fail "detail.h" "detail.h dlist.h"
   '';
 
   # By default, freeradius will generate Diffie-Hellman parameters and
