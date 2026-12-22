@@ -6,10 +6,12 @@
   lib,
   libuv,
   makeWrapper,
-  nix-update-script,
+  nix,
+  nix-update,
   nodejs_26,
   python3,
   stdenv,
+  writeShellApplication,
 }:
 
 buildNpmPackage (finalAttrs: {
@@ -113,7 +115,28 @@ buildNpmPackage (finalAttrs: {
         version
         ;
     };
-    updateScript = nix-update-script { };
+    gpui = callPackage ./gpui.nix {
+      inherit (finalAttrs)
+        meta
+        nodejs
+        src
+        version
+        ;
+      rootNpmDeps = finalAttrs.npmDeps;
+    };
+    updateScript = lib.getExe (writeShellApplication {
+      name = "paseo-update";
+      runtimeInputs = [
+        nix
+        nix-update
+        python3
+      ];
+      text = ''
+        nix-update --option allow-import-from-derivation false --subpackage gpui paseo "$@"
+        src=$(nix-build --option allow-import-from-derivation false --no-out-link --attr paseo.src)
+        python3 ${./gpui-deps.py} update "$src" pkgs/by-name/pa/paseo/gpui-deps.json
+      '';
+    });
   };
 
   meta = {
