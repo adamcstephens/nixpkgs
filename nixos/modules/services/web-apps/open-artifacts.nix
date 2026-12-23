@@ -7,6 +7,7 @@
 let
   cfg = config.services.open-artifacts;
   home = "/var/lib/open-artifacts";
+  daemon = "${lib.getExe cfg.package} daemon run --port ${toString cfg.port}";
 in
 {
   options.services.open-artifacts = {
@@ -21,6 +22,19 @@ in
         Preferred port for the daemon on `127.0.0.1`.
         If the port is in use, the daemon tries the next 20 ports in order.
         All local users can access the web interface.
+      '';
+    };
+
+    credentials = lib.mkOption {
+      type = lib.types.attrsOf lib.types.path;
+      default = { };
+      example = {
+        OA_SIGNING_KEYS = "/run/secrets/open-artifacts-signing-keys";
+      };
+      description = ''
+        Absolute paths to credential files, keyed by environment variable name.
+        The daemon receives each file's contents in the corresponding
+        environment variable. Use paths outside the Nix store for secrets.
       '';
     };
 
@@ -52,7 +66,21 @@ in
       };
 
       serviceConfig = {
-        ExecStart = "${lib.getExe cfg.package} daemon run --port ${toString cfg.port}";
+        ExecStart =
+          if cfg.credentials == { } then
+            daemon
+          else
+            pkgs.writeShellScript "open-artifacts-start" ''
+              set -e
+              ${lib.concatStrings (
+                lib.mapAttrsToList (name: _: ''
+                  set -- "$(<"$CREDENTIALS_DIRECTORY"/${lib.escapeShellArg name})"
+                  export ${lib.escapeShellArg name}="$1"
+                '') cfg.credentials
+              )}
+              exec ${daemon}
+            '';
+        LoadCredential = lib.mapAttrsToList (name: path: "${name}:${toString path}") cfg.credentials;
         Restart = "on-failure";
         DynamicUser = true;
         StateDirectory = "open-artifacts";
