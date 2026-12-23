@@ -8,7 +8,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "open-artifacts";
-  version = "0.32.0";
+  version = "0.35.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -17,10 +17,10 @@ buildNpmPackage (finalAttrs: {
     owner = "openartifactsai";
     repo = "open-artifacts";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Vf4qHhkpyPac1vS9G8bs8BZujfCuenEo57lLXNNX7AU=";
+    hash = "sha256-HDJCHTm0DETETeQ7UNFOO/HkVQlX/cEergaPDG9p/kg=";
   };
 
-  npmDepsHash = "sha256-HMFr3sZ1BWSbMJerqMCfsCCHWcX0OGvJxKQrvGIyPPI=";
+  npmDepsHash = "sha256-zp3mCo5aspG8UNLOlWpBURSoAb94+3S+wzzMA/+8pQ4=";
 
   nativeBuildInputs = [ makeWrapper ];
 
